@@ -61,7 +61,23 @@ sub run {
         print "meta_OWASP3.yaml is already up to date.\n";
     }
 
+    commit_metadata();
+
     update_modsec30($current_version);
+}
+
+# `et update` has already pushed its branch and opened the PR when this runs,
+# so these edits must be committed and pushed here or the PR merges without them.
+sub commit_metadata {
+    my @files = ( "SOURCES/new_includes.yaml", "SOURCES/meta_OWASP3.yaml" );
+    my $git   = ea4_tool::util::git($CWD);
+    return if !$git->run( status => "--porcelain", @files );
+
+    my $subject = $git->run( log => "--format=%s", "-n1" );
+    $git->run( add    => @files );
+    $git->run( commit => "-m" => "$subject (post-update metadata)" );
+    ea4_tool::util::pushup( $git, $git->current_branch() );
+    return;
 }
 
 sub get_new_includes_hr {
