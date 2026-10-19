@@ -2,7 +2,7 @@ Name: ea-modsec2-rules-owasp-crs
 Summary: OWASP ModSecurity Core Rule Set (CRS)
 Version: 3.3.10
 # Doing release_prefix this way for Release allows for OBS-proof versioning, See EA-4544 for more details
-%define release_prefix 1
+%define release_prefix 2
 Release: %{release_prefix}%{?dist}.cpanel
 Vendor: cPanel, Inc.
 Group: System Environment/Libraries
@@ -87,6 +87,9 @@ $PERL -MWhostmgr::ModSecurity::ModsecCpanelConf -e 'Whostmgr::ModSecurity::Modse
 /opt/cpanel/ea-modsec2-rules-owasp-crs/meta_OWASP3.yaml
 
 %changelog
+* Mon Oct 19 2026 Cory McIntire <cory.mcintire@webpros.com> - 3.3.10-2
+- EA-13603: Update meta_OWASP3.yaml description to v3.3.10
+
 * Fri Jul 03 2026 EA4 Update Bot <cory.mcintire@webpros.com> - 3.3.10-1
 - EA-13481: Update ea-modsec2-rules-owasp-crs from v3.3.9 to v3.3.10
 
